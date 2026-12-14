@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>산지별 커피</title>
+<meta name="claude:search" content="카페 '로스터리 결' 웹사이트의 산지별 커피 페이지로, 아프리카·중동, 중남미, 아시아·태평양의 대표 커피(예가체프, 케냐 AA, 예멘 모카, 콜롬비아, 브라질, 과테말라, 코스타리카, 블루마운틴, 만델링, 베트남, 코나)의 향미와 산미·바디·단맛을 막대로 비교한다. 대륙을 고르면 해당 커피만 보인다. 라테 사진이 있는 진한 갈색 카페 웹사이트이다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--deep-ink)}
+.origin{padding:20px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.origin .tag{font-size:13px;color:var(--accent);font-weight:700}
+.origin h3{margin:4px 0 6px}
+.origin p{font-size:15px;color:var(--soft);margin-bottom:10px}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.notes span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--band)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html">로스터리 결</a>
+  <nav><a href="index.html">커피 이야기</a><a href="beans.html">원두와 로스팅</a><a href="regions.html" aria-current="page">산지별 커피</a></nav>
+</div></header>
+
+<section class="hero band">
+  <img src="images/flatlay.jpg" alt="나무 테이블 위의 라테 두 잔과 다육 식물">
+  <div class="wrap">
+    <h1>땅과 고도가 다르면<br>커피 맛도 달라집니다</h1>
+    <p>같은 아라비카라도 토양, 기후, 고도, 가공 방식에 따라 꽃향기부터 초콜릿까지 전혀 다른 맛을 냅니다. 대표 산지의 커피를 비교해 보세요.</p>
+  </div>
+</section>
+
+<section class="band dark"><div class="wrap">
+  <h2>커피 벨트의 세 지역</h2>
+  <div class="stats" id="zones"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>대표 산지 커피 한눈에 보기</h2>
+  <p class="lead">대륙을 골라 보세요. 막대는 각 커피의 일반적인 맛 경향(5점 만점)입니다.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="origins"></div>
+  <p class="note" style="margin-top:16px">맛 점수는 대략적인 경향이며, 농장과 가공, 로스팅에 따라 달라집니다.</p>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>내 입맛에 맞는 산지 고르기</h2>
+    <p><b>밝고 상큼한 맛</b>이 좋다면 에티오피아, 케냐처럼 아프리카 커피를 라이트 로스트로 드셔 보세요.</p>
+    <p><b>고소하고 부드러운 맛</b>을 원하면 브라질, 콜롬비아가 잘 맞습니다.</p>
+    <p><b>묵직하고 진한 맛</b>을 좋아한다면 수마트라 만델링을 다크 로스트로 추천합니다.</p>
+  </div>
+  <img src="images/beans-dark.jpg" alt="가득 펼쳐진 볶은 원두">
+</div></section>
+
+<footer><div class="wrap"><span><b>로스터리 결</b> · 커피 이야기 · 원두와 로스팅 · 산지별 커피</span><span>사진: <a href="https://unsplash.com">Unsplash</a></span></div></footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const zones=[
+    ['아프리카·중동','커피의 고향. 꽃과 과일 향, 밝은 산미가 특징입니다.'],
+    ['중남미','세계 생산량이 가장 많은 지역. 균형 잡힌 맛과 고소함이 특징입니다.'],
+    ['아시아·태평양','흙내음과 묵직한 바디, 낮은 산미가 특징입니다.']
+  ];
+  $('zones').innerHTML=zones.map(([n,d])=>`<div><div class="big" style="font-size:clamp(26px,3vw,34px)">${n}</div><p>${d}</p></div>`).join('');
+
+  // [지역, 나라, 이름, 설명, 향미, 산미, 바디, 단맛]
+  const origins=[
+    ['아프리카·중동','에티오피아','예가체프','고지대에서 워시드 가공으로 만든 대표적인 스페셜티 커피입니다.',['자스민','레몬','베르가못'],5,2,4],
+    ['아프리카·중동','케냐','케냐 AA','AA는 큰 생두 등급입니다. 강렬하고 즙이 많은 듯한 산미가 납니다.',['블랙커런트','자몽','토마토'],5,4,3],
+    ['아프리카·중동','예멘','모카','커피 무역이 시작된 땅. 오래된 재래종을 내추럴로 가공합니다.',['와인','건포도','초콜릿'],3,4,4],
+    ['중남미','콜롬비아','수프리모','수프리모는 큰 생두 등급입니다. 누구나 편하게 즐기는 균형감이 있습니다.',['캐러멜','견과','붉은 사과'],3,3,4],
+    ['중남미','브라질','산토스','세계 최대 생산국. 블렌드의 베이스로 가장 많이 쓰입니다.',['땅콩','밀크초콜릿','곡물'],1,3,4],
+    ['중남미','과테말라','안티구아','화산 토양에서 자라 스모키한 향과 풍부한 바디가 있습니다.',['다크초콜릿','스모키','향신료'],3,4,3],
+    ['중남미','코스타리카','타라주','고지대 커피로 허니 가공이 유명합니다. 맛이 깨끗합니다.',['꿀','오렌지','흑설탕'],4,3,4],
+    ['중남미','자메이카','블루마운틴','블루마운틴 산맥에서 자라며 쓴맛이 적고 매끄럽습니다.',['허브','견과','부드러움'],3,3,3],
+    ['아시아·태평양','인도네시아','수마트라 만델링','길링 바사스라는 독특한 가공으로 흙내음과 무게감이 생깁니다.',['흙','삼나무','다크초콜릿'],1,5,3],
+    ['아시아·태평양','베트남','로부스타','세계 2위 생산국으로 대부분 로부스타를 기릅니다. 진하고 씁니다.',['쓴맛','곡물','카카오'],1,5,1],
+    ['아시아·태평양','미국 하와이','코나','화산섬 경사면에서 자라 부드럽고 은은한 단맛이 납니다.',['마카다미아','캐러멜','과일'],3,3,4]
+  ];
+  const meter=(l,v)=>`<div class="meter"><span>${l}</span><i><b style="width:${v*20}%"></b></i></div>`;
+  const show=z=>{
+    $('origins').innerHTML=origins.filter(o=>z==='전체'||o[0]===z).map(([r,c,n,d,notes,a,b,s])=>
+      `<article class="origin"><div class="tag">${c}</div><h3>${n}</h3><p>${d}</p><div class="notes">${notes.map(x=>`<span>${x}</span>`).join('')}</div>${meter('산미',a)}${meter('바디',b)}${meter('단맛',s)}</article>`).join('');
+    for(const btn of $('filters').children) btn.setAttribute('aria-pressed',btn.dataset.z===z);
+  };
+  $('filters').innerHTML=['전체',...zones.map(z=>z[0])].map(z=>`<button type="button" data-z="${z}" id="f-${z.replace(/[^가-힣a-z]/g,'')}">${z}</button>`).join('');
+  $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.z)});
+  show('전체');
+}
+</script>
+</body>
+</html>

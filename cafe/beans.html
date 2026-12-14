@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원두와 로스팅</title>
+<meta name="claude:search" content="카페 '로스터리 결' 웹사이트의 원두와 로스팅 페이지로, 커피 체리에서 생두가 되는 가공 방식(워시드, 내추럴, 허니), 로스팅 온도 단계와 1차·2차 크랙, 라이트부터 다크까지 볶음 정도별 색과 산미·바디를 보여 준다. 추출 도구별 분쇄도와 원두 보관법도 담았다. 원두 자루와 원두 사진이 있는 진한 갈색 카페 웹사이트이다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html">로스터리 결</a>
+  <nav><a href="index.html">커피 이야기</a><a href="beans.html" aria-current="page">원두와 로스팅</a><a href="regions.html">산지별 커피</a></nav>
+</div></header>
+
+<section class="hero band">
+  <img src="images/bean-sack.jpg" alt="마대 자루에 가득 담긴 볶은 원두">
+  <div class="wrap">
+    <h1>열매의 씨앗이<br>향기로운 원두가 되기까지</h1>
+    <p>초록빛 생두는 불 위에서 15분 남짓 머무는 동안 수백 가지 향을 만들어 냅니다. 로스팅 정도에 따라 같은 생두도 전혀 다른 맛을 냅니다.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>원두는 커피 체리의 씨앗입니다</h2>
+    <p>커피나무에 열리는 붉은 열매, 커피 체리 하나에는 보통 씨앗 두 개가 마주 보고 들어 있습니다. 씨앗이 하나만 둥글게 자란 것은 <b>피베리</b>라고 부릅니다.</p>
+    <p>수확한 체리에서 과육을 벗기고 말리면 볶기 전의 <b>생두</b>가 됩니다. 이 가공 방식이 맛의 방향을 크게 정합니다.</p>
+  </div>
+  <img src="images/beans-close.jpg" alt="볶은 원두 클로즈업">
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>가공 방식에 따라 맛의 결이 달라집니다</h2>
+  <div class="grid" id="process" style="margin-top:20px"></div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <h2>로스팅은 온도가 올라가며 다섯 단계를 지납니다</h2>
+  <p class="lead">드럼 안 원두 온도를 기준으로 한 대략적인 흐름입니다. 로스터와 생두에 따라 달라집니다.</p>
+  <div class="steps" id="stages"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>볶을수록 산미는 줄고 바디와 쓴맛은 늘어납니다</h2>
+  <p class="lead">로스팅을 마치는 시점에 따라 원두 색과 맛이 이렇게 바뀝니다.</p>
+  <div class="grid" id="levels" style="margin-top:20px"></div>
+  <p class="note" style="margin-top:16px">온도와 맛 점수(5점 만점)는 일반적인 경향을 나타낸 값입니다.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap split">
+  <img src="images/ground.jpg" alt="계량스푼에 담긴 원두와 분쇄 커피">
+  <div>
+    <h2>추출 도구에 맞춰 분쇄도를 고르세요</h2>
+    <p>물과 닿는 시간이 짧을수록 곱게, 길수록 굵게 갈아야 맛이 고르게 우러납니다.</p>
+    <div id="grind"></div>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="wrap split">
+  <div>
+    <h2>신선한 원두는 이렇게 보관합니다</h2>
+    <div class="stats" style="margin-top:0">
+      <div><div class="big">2–4주</div><p>로스팅 후 향이 가장 좋은 기간. 볶은 뒤 며칠은 가스가 빠지도록 두면 맛이 안정됩니다.</p></div>
+      <div><div class="big">밀폐·서늘</div><p>빛, 공기, 습기, 열을 피해 밀폐 용기에 담아 서늘한 곳에 두세요.</p></div>
+      <div><div class="big">마시기 직전</div><p>분쇄한 커피는 향이 빨리 날아가므로 내리기 바로 전에 가는 것이 좋습니다.</p></div>
+    </div>
+  </div>
+  <img src="images/beans-bowl.jpg" alt="흰 그릇에 담긴 원두">
+</div></section>
+
+<footer><div class="wrap"><span><b>로스터리 결</b> · 커피 이야기 · 원두와 로스팅 · 산지별 커피</span><span>사진: <a href="https://unsplash.com">Unsplash</a></span></div></footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const process=[
+    ['워시드','물로 과육과 점액질을 씻어 낸 뒤 말립니다.','깨끗하고 밝은 산미, 선명한 향'],
+    ['내추럴','체리를 통째로 햇볕에 말린 뒤 껍질을 벗깁니다.','과일 단맛, 와인 같은 풍미, 묵직한 바디'],
+    ['허니','과육만 벗기고 끈적한 점액질을 남긴 채 말립니다.','꿀 같은 단맛, 워시드와 내추럴의 중간']
+  ];
+  $('process').innerHTML=process.map(([n,how,taste])=>`<article class="card"><div><h3>${n}</h3><p>${how}</p><p><b style="color:var(--ink)">맛</b> ${taste}</p></div></article>`).join('');
+
+  const stages=[
+    ['건조','~150℃','수분이 빠지며 초록빛 생두가 노랗게 변합니다.','#9a8a3c'],
+    ['갈변','150–195℃','마이야르 반응으로 갈색이 되고 고소한 향이 납니다.','#a0652f'],
+    ['1차 크랙','약 196℃','팝콘처럼 탁 터지는 소리와 함께 부피가 커집니다.','#7c4423'],
+    ['발현','1차 크랙 이후','단맛과 향이 자리 잡습니다. 여기서 멈추면 라이트~미디엄.','#5a2e18'],
+    ['2차 크랙','약 224℃','작게 타닥이는 소리. 기름이 배어 나오며 다크 로스트로 갑니다.','#2f170c']
+  ];
+  $('stages').innerHTML=stages.map(([n,t,d,c])=>`<div style="background:${c}"><b>${n}</b><small>${t}</small><small>${d}</small></div>`).join('');
+
+  const levels=[
+    ['라이트','약 196–205℃','#a8703f',5,1,2,'꽃·과일 향과 밝은 산미. 핸드드립에 어울립니다.'],
+    ['미디엄','약 210–220℃','#7b4a26',3,3,4,'산미와 단맛, 바디가 균형을 이룹니다.'],
+    ['미디엄 다크','약 225℃','#55301a',2,4,4,'캐러멜과 초콜릿 향, 에스프레소의 기본.'],
+    ['다크','약 230℃ 이상','#2b160b',1,5,2,'쌉쌀하고 스모키한 맛. 우유와 잘 어울립니다.']
+  ];
+  const meter=(label,v)=>`<div class="meter"><span>${label}</span><i><b style="width:${v*20}%"></b></i></div>`;
+  $('levels').innerHTML=levels.map(([n,t,c,a,b,s,d])=>`<article class="card"><div style="height:90px;background:${c};padding:0"></div><div><h3>${n} <span class="note">${t}</span></h3>${meter('산미',a)}${meter('바디',b)}${meter('단맛',s)}<p style="margin-top:10px">${d}</p></div></article>`).join('');
+
+  const grind=[['에스프레소','아주 곱게',15],['모카포트','곱게',30],['핸드드립','중간',55],['프렌치프레스','굵게',80],['콜드브루','아주 굵게',100]];
+  $('grind').innerHTML=grind.map(([n,g,v])=>`<div class="meter" style="grid-template-columns:7em minmax(0,1fr) 5em"><span>${n}</span><i><b style="width:${v}%;background:#7b4a26"></b></i><span>${g}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
